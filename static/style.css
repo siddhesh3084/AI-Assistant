@@ -1,0 +1,584 @@
+/* ===========================
+   AI DOCUMENT ASSISTANT
+   =========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:"Segoe UI",Arial,sans-serif;
+
+    background:linear-gradient(135deg,#eef2ff,#f7faff,#ffffff);
+
+    min-height:100vh;
+
+    color:#333;
+
+}
+
+/* ===========================
+   Main Container
+   =========================== */
+
+.container{
+
+    width:65%;
+
+    max-width:1000px;
+
+    margin:40px auto;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:20px;
+
+    padding:35px;
+
+    box-shadow:0 15px 45px rgba(0,0,0,.15);
+
+    animation:fadeIn .6s ease;
+
+}
+
+/* ===========================
+   Title
+   =========================== */
+
+h1{
+
+    text-align:center;
+
+    font-size:42px;
+
+    color:#1e293b;
+
+    margin-bottom:10px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#64748b;
+
+    font-size:17px;
+
+    margin-bottom:30px;
+
+}
+
+/* ===========================
+   Labels
+   =========================== */
+
+label{
+
+    font-weight:600;
+
+    color:#374151;
+
+}
+
+/* ===========================
+   File Upload
+   =========================== */
+
+input[type=file]{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:10px;
+
+    border:2px dashed #2563eb;
+
+    border-radius:12px;
+
+    background:#f8fbff;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+input[type=file]:hover{
+
+    background:#eef5ff;
+
+}
+
+/* ===========================
+   Question Input
+   =========================== */
+
+input[type=text]{
+
+    width:100%;
+
+    padding:15px;
+
+    margin-top:15px;
+
+    border:1px solid #d1d5db;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+input[type=text]:focus{
+
+    outline:none;
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 10px rgba(37,99,235,.2);
+
+}
+
+/* ===========================
+   Selected File
+   =========================== */
+
+#fileName{
+
+    margin-top:10px;
+
+    color:#2563eb;
+
+    font-weight:600;
+
+}
+
+/* ===========================
+   Button
+   =========================== */
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(90deg,#2563eb,#4f46e5);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 25px rgba(37,99,235,.35);
+
+}
+
+/* ===========================
+   Loading
+   =========================== */
+
+#loading{
+
+    display:none;
+
+    text-align:center;
+
+    margin-top:35px;
+
+}
+
+.loader{
+
+    width:70px;
+
+    height:70px;
+
+    margin:auto;
+
+    border:7px solid #ddd;
+
+    border-top:7px solid #2563eb;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+}
+
+#loading h3{
+
+    margin-top:20px;
+
+    color:#2563eb;
+
+}
+
+#loading p{
+
+    color:#666;
+
+    margin-top:8px;
+
+}
+
+/* ===========================
+   Error Card
+   =========================== */
+
+.error{
+
+    margin-top:25px;
+
+    padding:20px;
+
+    border-left:6px solid #dc2626;
+
+    background:#fef2f2;
+
+    border-radius:12px;
+
+}
+
+.error h3{
+
+    color:#dc2626;
+
+}
+
+/* ===========================
+   Answer Card
+   =========================== */
+
+.answer{
+
+    margin-top:35px;
+
+    background:white;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.12);
+
+    animation:fadeIn .5s ease;
+
+}
+
+.answer-header{
+
+    background:linear-gradient(90deg,#2563eb,#4f46e5);
+
+    color:white;
+
+    padding:18px 25px;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+}
+
+/* ===========================
+   Markdown Content
+   =========================== */
+
+#answer-content{
+
+    padding:30px;
+
+    font-size:16px;
+
+    line-height:1.8;
+
+}
+
+/* Headings */
+
+#answer-content h1{
+
+    color:#0f172a;
+
+    margin-bottom:18px;
+
+}
+
+#answer-content h2{
+
+    color:#1d4ed8;
+
+    margin-top:30px;
+
+}
+
+#answer-content h3{
+
+    color:#2563eb;
+
+    margin-top:25px;
+
+}
+
+/* Paragraph */
+
+#answer-content p{
+
+    margin-bottom:15px;
+
+}
+
+/* Lists */
+
+#answer-content ul,
+#answer-content ol{
+
+    margin-left:30px;
+
+    margin-top:10px;
+
+}
+
+#answer-content li{
+
+    margin-bottom:8px;
+
+}
+
+/* Bold */
+
+#answer-content strong{
+
+    color:#111827;
+
+}
+
+/* Inline Code */
+
+#answer-content code{
+
+    background:#eef2ff;
+
+    padding:3px 7px;
+
+    border-radius:5px;
+
+    font-family:Consolas,monospace;
+
+}
+
+/* Code Block */
+
+#answer-content pre{
+
+    background:#0f172a;
+
+    color:#f8fafc;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    overflow-x:auto;
+
+    margin:20px 0;
+
+}
+
+/* Tables */
+
+#answer-content table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin:20px 0;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+}
+
+#answer-content th{
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:14px;
+
+}
+
+#answer-content td{
+
+    padding:14px;
+
+    border:1px solid #ddd;
+
+}
+
+#answer-content tr:nth-child(even){
+
+    background:#f8fafc;
+
+}
+
+/* Blockquote */
+
+#answer-content blockquote{
+
+    border-left:5px solid #2563eb;
+
+    background:#f8fafc;
+
+    padding:18px;
+
+    margin:20px 0;
+
+    color:#444;
+
+}
+
+/* Horizontal Line */
+
+#answer-content hr{
+
+    margin:30px 0;
+
+    border:none;
+
+    border-top:2px solid #ddd;
+
+}
+
+/* Images */
+
+#answer-content img{
+
+    width:100%;
+
+    border-radius:12px;
+
+    margin-top:20px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+
+}
+
+/* ===========================
+   Scrollbar
+   =========================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2563eb;
+
+    border-radius:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#f2f2f2;
+
+}
+
+/* ===========================
+   Animations
+   =========================== */
+
+@keyframes spin{
+
+    100%{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+   Mobile
+   =========================== */
+
+@media(max-width:900px){
+
+.container{
+
+    width:92%;
+
+    padding:25px;
+
+}
+
+h1{
+
+    font-size:32px;
+
+}
+
+button{
+
+    font-size:16px;
+
+}
+
+.answer-header{
+
+    font-size:20px;
+
+}
+
+}

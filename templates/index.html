@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Document Assistant</title>
+
+    <!-- Markdown Renderer -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Highlight.js -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📄 AI Document Assistant</h1>
+
+    <p class="subtitle">
+        Upload your PDF and ask questions using AI-powered Retrieval-Augmented Generation (RAG)
+    </p>
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          id="uploadForm">
+
+        <label>Select PDF</label>
+
+        <input
+            type="file"
+            name="file"
+            id="fileInput"
+            accept=".pdf"
+            required>
+
+        <p id="fileName">
+            📄 No file selected
+        </p>
+
+        <input
+            type="text"
+            name="query"
+            placeholder="Ask a question about the PDF..."
+            required>
+
+        <button type="submit">
+            🚀 Ask AI
+        </button>
+
+    </form>
+
+    <!-- Loading -->
+
+    <div id="loading">
+
+        <div class="loader"></div>
+
+        <h3>Analyzing your document...</h3>
+
+        <p>Please wait while the AI reads your PDF.</p>
+
+    </div>
+
+    <!-- Error -->
+
+    {% if error %}
+
+    <div class="error">
+
+        <h3>❌ Error</h3>
+
+        <p>{{ error }}</p>
+
+    </div>
+
+    {% endif %}
+
+    <!-- AI Answer -->
+
+    {% if answer %}
+
+    <div class="answer">
+
+        <div class="answer-header">
+
+            🤖 AI Answer
+
+        </div>
+
+        <div id="answer-content"></div>
+
+    </div>
+
+    <script>
+
+    const markdown = {{ answer|tojson }};
+
+    document.getElementById("answer-content").innerHTML =
+        marked.parse(markdown);
+
+    hljs.highlightAll();
+
+    </script>
+
+    {% endif %}
+
+</div>
+
+<script>
+
+// ----------------------
+// Show selected filename
+// ----------------------
+
+const fileInput = document.getElementById("fileInput");
+const fileName = document.getElementById("fileName");
+
+fileInput.addEventListener("change", function(){
+
+    if(fileInput.files.length > 0){
+
+        fileName.innerHTML =
+            "📄 " + fileInput.files[0].name;
+
+    }
+
+});
+
+// ----------------------
+// Loading Animation
+// ----------------------
+
+document.getElementById("uploadForm")
+.addEventListener("submit", function(){
+
+    document.getElementById("loading").style.display = "block";
+
+});
+
+</script>
+
+</body>
+
+</html>
